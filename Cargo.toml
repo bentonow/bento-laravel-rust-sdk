@@ -1,0 +1,33 @@
+[package]
+name = "bento-laravel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+authors = ["Bento <support@bentonow.com>"]
+license = "MIT"
+description = "Bento SDK for Laravel for Rust: send transactional email through Bento, track events, and manage subscribers."
+homepage = "https://bentonow.com"
+repository = "https://github.com/bentonow/bento-laravel-rust-sdk"
+documentation = "https://docs.rs/bento-laravel"
+readme = "README.md"
+keywords = ["bento", "bentonow", "laravel", "email", "transactional"]
+categories = ["email", "web-programming"]
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE.md"]
+
+[lib]
+name = "bento_laravel"
+
+[dependencies]
+# Renamed to `laravel`, which the framework's macros expect. Default features stay off so the
+# SDK doesn't force Inertia and MiniJinja onto an application.
+laravel = { package = "laravel-rust", version = "0.1.4", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
